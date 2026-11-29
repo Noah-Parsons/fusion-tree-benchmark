@@ -1,4 +1,5 @@
 build/
+build_*/
 *.exe
 Fusion_Tree_Project_Manual.md
 vt_*/

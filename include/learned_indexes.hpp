@@ -16,7 +16,7 @@
 // one AVX2 compare), so no structure wins or loses on its final step.
 #pragma once
 #include "bits.hpp"
-#include <immintrin.h>
+#include "simd_compat.hpp"   // AVX2 natively on x86; SIMDe elsewhere
 #include <cstddef>
 #include <cstdint>
 #include <new>

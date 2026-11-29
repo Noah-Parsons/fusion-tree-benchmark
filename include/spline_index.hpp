@@ -24,7 +24,7 @@
 #pragma once
 #include "bits.hpp"
 #include "splus_tree.hpp"
-#include <immintrin.h>
+#include "simd_compat.hpp"   // AVX2 natively on x86; SIMDe elsewhere
 #include <cstddef>
 #include <vector>
 

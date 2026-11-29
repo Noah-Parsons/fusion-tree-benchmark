@@ -1,0 +1,79 @@
+# hardware.yml — run the cross-hardware campaign on GitHub's own machines.
+#
+# Two jobs, started by hand from the Actions tab ("Run workflow"):
+#   x64  ubuntu-24.04      usually an AMD EPYC; the job prints the CPU and, with
+#                          require_amd set, stops early if it was given an Intel
+#                          one (just run the workflow again)
+#   arm  ubuntu-24.04-arm  an ARM server core (a second ARM point beside the Pi)
+#
+# These are shared virtual machines: no control over turbo, other tenants or core
+# placement, and no hardware counters. Report their results as ratios measured
+# within one run, and say that they come from cloud VMs. See docs/HARDWARE.md.
+#
+# Results arrive as a downloadable artifact named hw-<label> on the run's page.
+name: hardware
+
+on:
+  workflow_dispatch:
+    inputs:
+      quick:
+        description: "Quick smoke run only (a few minutes; not for the paper)"
+        type: boolean
+        default: false
+      require_amd:
+        description: "x64 job: stop if the runner is not an AMD CPU"
+        type: boolean
+        default: true
+
+jobs:
+  campaign:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the compiler and SIMDe
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q build-essential libsimde-dev
+
+      - name: Identify the CPU
+        id: cpu
+        run: |
+          lscpu
+          vendor=$(lscpu | awk -F: '/Vendor ID/ {gsub(/ /,"",$2); print $2; exit}')
+          case "$vendor" in
+            AuthenticAMD) label=gha-x64-amd ;;
+            GenuineIntel) label=gha-x64-intel ;;
+            *)            label=gha-${{ matrix.arch }} ;;
+          esac
+          echo "vendor=$vendor" >> "$GITHUB_OUTPUT"
+          echo "label=$label" >> "$GITHUB_OUTPUT"
+          echo "This runner: $vendor -> label $label"
+
+      - name: Stop if an AMD machine was wanted but not given
+        if: matrix.arch == 'x64' && inputs.require_amd && steps.cpu.outputs.vendor != 'AuthenticAMD'
+        run: |
+          echo "::error::This runner is ${{ steps.cpu.outputs.vendor }}, not AMD. Re-run the workflow to be given another machine."
+          exit 1
+
+      - name: Run the campaign
+        env:
+          QUICK: ${{ inputs.quick && '1' || '0' }}
+        run: bash scripts/hw_campaign.sh "${{ steps.cpu.outputs.label }}"
+
+      - name: Upload the results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hw-${{ steps.cpu.outputs.label }}${{ inputs.quick && '-quick' || '' }}
+          path: results/hw/
+          if-no-files-found: warn

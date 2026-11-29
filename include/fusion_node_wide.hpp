@@ -18,9 +18,7 @@
 #pragma once
 #include "fusion_node.hpp"
 #include <cstdint>
-#if defined(__AVX2__)
-#include <immintrin.h>
-#endif
+#include "simd_compat.hpp"   // AVX2 natively on x86; SIMDe elsewhere
 
 namespace ft {
 
@@ -47,7 +45,7 @@ public:
     // sketch_i <= s when minus = 0, sketch_i < s when minus = 1.
     int lanes_rank(u64 s, u64 minus) const {
         const std::uint16_t qv = (std::uint16_t)((s | 0x8000u) - minus);
-#if defined(__AVX2__)
+#if FT_SIMD256
         const __m256i iota = _mm256_setr_epi16(0, 1, 2, 3, 4, 5, 6, 7,
                                                8, 9, 10, 11, 12, 13, 14, 15);
         __m256i q    = _mm256_set1_epi16((short)qv);

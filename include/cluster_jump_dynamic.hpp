@@ -21,7 +21,7 @@
 // narrower than one box ends up in an overflow list, searched by halving.
 #pragma once
 #include "bits.hpp"
-#include <immintrin.h>
+#include "simd_compat.hpp"   // AVX2 natively on x86; SIMDe elsewhere
 #include <cstddef>
 #include <cstdint>
 #include <cstring>

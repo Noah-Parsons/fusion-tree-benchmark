@@ -19,6 +19,7 @@
 > | [PROGRAMS](docs/PROGRAMS.md) | how to run each program, and what its output means |
 > | [REPO_MAP](docs/REPO_MAP.md) | what every folder and file is for |
 > | [TROUBLESHOOTING](docs/TROUBLESHOOTING.md) | fixes for common problems |
+> | [HARDWARE](docs/HARDWARE.md) | the cross-hardware campaign: ARM, AMD and other Intel machines |
 
 The fusion tree (Fredman & Willard, 1993) answers predecessor queries in
 O(log_w n) time, beating the Ω(log n) comparison bound. It is the textbook

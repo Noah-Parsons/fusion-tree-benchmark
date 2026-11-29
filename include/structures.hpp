@@ -14,6 +14,7 @@
 #include "fusion_node.hpp"
 #include "fusion_node_compact.hpp"
 #include "fusion_node_wide.hpp"
+#include "simd_compat.hpp"   // AVX2 natively on x86; SIMDe elsewhere
 #include <vector>
 #include <cstddef>
 
@@ -145,7 +146,7 @@ private:
     static int node_rank(const Node& nd, u64 q) {
         int r = 0;
         if constexpr (Branchless) {
-#if defined(__AVX2__)
+#if FT_SIMD256
             if constexpr (B % 4 == 0) {
                 // AVX2 compares SIGNED 64-bit lanes; flipping the top bit of
                 // both sides turns that into the unsigned "key < q" we need.

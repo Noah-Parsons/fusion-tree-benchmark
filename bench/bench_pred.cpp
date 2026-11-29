@@ -294,9 +294,12 @@ int main(int argc, char** argv) {
 #else
     const char* compiler = "gcc " __VERSION__;
 #endif
-    std::fprintf(stderr, "mode=%s order=%s cpu=%d pinned=%d sketch=%s reps=%d max_log=%d structures=%zu seed=%llu keys=%s compiler=%s\n",
+    // simd=avx2 is the native x86 route; simd=simde means the AVX2 intrinsics
+    // were supplied by SIMDe (NEON on ARM). See include/simd_compat.hpp.
+    const char* simd = FT_NATIVE_AVX2 ? "avx2" : "simde";
+    std::fprintf(stderr, "mode=%s order=%s cpu=%d pinned=%d sketch=%s simd=%s reps=%d max_log=%d structures=%zu seed=%llu keys=%s compiler=%s\n",
                  latency ? "lat" : "tput", blocked ? "blocked" : "shuffled",
-                 cpu, pinned ? 1 : 0, sketch, reps, max_log, es.size(), seed,
+                 cpu, pinned ? 1 : 0, sketch, simd, reps, max_log, es.size(), seed,
                  !dataset.empty() ? argv[8] : nested ? "nested" : clustered ? "clustered" : "uniform", compiler);
 
     std::mt19937_64 rng(seed);

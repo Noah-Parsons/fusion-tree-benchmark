@@ -21,9 +21,25 @@
 # If your CPU is older than about 2013 it will not have BMI2. Drop -mbmi2 and
 # -DFT_USE_PEXT from CXXFLAGS; everything still builds and runs, using the
 # portable fallback.
+#
+# ARM (Raspberry Pi 4/5, GitHub's ARM runners) is detected automatically: there
+# is no PEXT, so the fusion nodes use the loop sketch, and the AVX2 intrinsics
+# come from SIMDe (sudo apt install libsimde-dev). See include/simd_compat.hpp
+# and docs/HARDWARE.md. On x86 the flags are exactly as before.
+#
+# STATIC=0 links dynamically, for a system without static C++ libraries.
+
+ARCH     ?= $(shell uname -m)
+ifneq (,$(filter aarch64 arm64 armv7l armv8l,$(ARCH)))
+ARCHFLAGS ?= -mcpu=native
+else
+ARCHFLAGS ?= -march=native -mbmi2 -DFT_USE_PEXT
+endif
+STATIC   ?= 1
+LINKFLAGS := $(if $(filter 1,$(STATIC)),-static,)
 
 CXX      ?= g++
-CXXFLAGS ?= -O3 -std=c++20 -march=native -mbmi2 -DFT_USE_PEXT -Iinclude -Ithird_party/RadixSpline/include -Ithird_party/PGM-index/include -Ithird_party/CHT/include -Wall -Wextra -static
+CXXFLAGS ?= -O3 -std=c++20 $(ARCHFLAGS) -Iinclude -Ithird_party/RadixSpline/include -Ithird_party/PGM-index/include -Ithird_party/CHT/include -Wall -Wextra $(LINKFLAGS)
 LOOPFLAGS := $(filter-out -DFT_USE_PEXT,$(CXXFLAGS))
 BUILD    := build
 CPU      ?= 8

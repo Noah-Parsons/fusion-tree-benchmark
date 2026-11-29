@@ -21,7 +21,7 @@
 // binary search. That case is measured too (bench_pred's `clustered` keys).
 #pragma once
 #include "bits.hpp"
-#include <immintrin.h>
+#include "simd_compat.hpp"   // AVX2 natively on x86; SIMDe elsewhere
 #include <cstddef>
 #include <cstdint>
 #include <vector>

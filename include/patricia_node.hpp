@@ -25,7 +25,7 @@
 //            each half.
 #pragma once
 #include "bits.hpp"
-#include <immintrin.h>
+#include "simd_compat.hpp"   // AVX2 natively on x86; SIMDe elsewhere
 #include <cstdint>
 
 namespace ft {

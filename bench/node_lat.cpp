@@ -81,7 +81,7 @@ struct BTreeNodeScan {
     int rank(u64 q) const {
         int r = 0;
         if constexpr (Branchless) {
-#if defined(__AVX2__)
+#if FT_SIMD256
             if constexpr (B % 4 == 0) {
                 const __m256i flip = _mm256_set1_epi64x((long long)0x8000000000000000ull);
                 const __m256i qv = _mm256_xor_si256(_mm256_set1_epi64x((long long)q), flip);

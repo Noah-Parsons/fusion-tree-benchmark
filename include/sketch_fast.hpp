@@ -37,10 +37,16 @@ inline u64 sketch_pext(u64 x, u64 mask) {
 #if defined(__BMI2__)
     return _pext_u64(x, mask);
 #else
-    // Portable fallback, so the code still builds without BMI2.
+    // Portable fallback, so the code still builds without BMI2 (ARM, for one).
+    // It visits only the set bits of the mask: O(r), the loop sketch, rather
+    // than all 64 bit positions.
     u64 s = 0; int out = 0;
-    for (int b = 0; b < W; ++b)
-        if ((mask >> b) & 1ull) { s |= ((x >> b) & 1ull) << out; ++out; }
+    while (mask) {
+        const u64 low = mask & (0 - mask);
+        if (x & low) s |= 1ull << out;
+        ++out;
+        mask &= mask - 1;
+    }
     return s;
 #endif
 }
