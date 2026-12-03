@@ -25,12 +25,13 @@
 # ARM (Raspberry Pi 4/5, GitHub's ARM runners) is detected automatically: there
 # is no PEXT, so the fusion nodes use the loop sketch, and the AVX2 intrinsics
 # come from SIMDe (sudo apt install libsimde-dev). See include/simd_compat.hpp
-# and docs/HARDWARE.md. On x86 the flags are exactly as before.
+# and docs/HARDWARE.md. On x86 the flags are exactly as before. 32-bit ARM
+# (armv6l: the Raspberry Pi Model B+) builds the same way; see docs/HARDWARE.md.
 #
 # STATIC=0 links dynamically, for a system without static C++ libraries.
 
 ARCH     ?= $(shell uname -m)
-ifneq (,$(filter aarch64 arm64 armv7l armv8l,$(ARCH)))
+ifneq (,$(filter aarch64 arm64 armv6l armv7l armv8l,$(ARCH)))
 ARCHFLAGS ?= -mcpu=native
 else
 ARCHFLAGS ?= -march=native -mbmi2 -DFT_USE_PEXT

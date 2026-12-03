@@ -94,6 +94,56 @@ NEON instructions. The algorithms are identical; a hand-written NEON version
 could be faster. `bench_pred` prints `sketch=loop simd=simde` on ARM and
 `sketch=pext simd=avx2` on x86, and that line is in every `campaign.log`.
 
+## 1b. Raspberry Pi Model B+: 32-bit ARM (ARMv6)
+
+The original Pi 1 (ARM1176JZF-S, 700 MHz, one core, 512 MB) cannot run a 64-bit
+system, so it needs **Raspberry Pi OS Lite (32-bit)**. In Raspberry Pi Imager,
+choose the device "Raspberry Pi 1" and that image; set a user name and turn on SSH.
+The B+ has no Wi-Fi, so connect it by Ethernet (or use a screen and keyboard).
+
+What differs on this machine, and must be said if its results are reported:
+
+- **No 128-bit integers.** GCC offers `__int128` only on 64-bit targets. PGM-index
+  uses it for exact slope arithmetic, so on 32-bit targets it uses
+  `third_party/PGM-index/include/pgm/int128_compat.hpp`, an exact software
+  128-bit type. PGM's position estimate is also evaluated in 64 bits and then
+  saturated, since converting an out-of-range `double` straight to a 32-bit
+  `size_t` is undefined. Both changes apply only where `__int128` is missing or
+  `size_t` is 32 bits; 64-bit builds compile exactly the code they did before.
+- **No vector unit that SIMDe can use.** The ARM1176 has no NEON, so SIMDe supplies
+  the AVX2 intrinsics in plain C. The fusion nodes use the loop sketch, as on all ARM.
+- **64-bit keys on a 32-bit processor.** Every key comparison takes two registers.
+- **Smaller sizes.** With 512 MB the script chooses about 2^19 for groups AF and AB
+  and 2^21 for group B.
+
+Compiling `bench_pred` needs about 700 MB, more than the B+ has, so add a
+temporary swap file before the run and remove it afterwards.
+
+1. Check the system, install the tools and add the swap file:
+   ```
+   uname -m                      # must print armv6l
+   sudo apt update
+   sudo apt install -y git build-essential libsimde-dev python3
+   sudo fallocate -l 1G /swapfile.build
+   sudo chmod 600 /swapfile.build
+   sudo mkswap /swapfile.build
+   sudo swapon /swapfile.build
+   echo performance | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
+   ```
+2. Get the code and run the campaign (skip the quick run here: building alone
+   takes a long time on this machine, and the campaign stops by itself if a test fails):
+   ```
+   git clone https://github.com/Noah-Parsons/fusion-tree-benchmark
+   cd fusion-tree-benchmark
+   nohup bash scripts/hw_campaign.sh bplus > run.out 2>&1 &
+   tail -f results/hw/bplus/campaign.log
+   ```
+3. Afterwards, remove the swap file:
+   ```
+   sudo swapoff /swapfile.build
+   sudo rm /swapfile.build
+   ```
+
 ## 2. Haswell tower (i5-4670K): older Intel, no drive needed
 
 The tower has no SSD, so run it from a **live USB**. Nothing is installed on
