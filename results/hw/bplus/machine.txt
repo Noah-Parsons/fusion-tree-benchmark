@@ -1,0 +1,44 @@
+label: bplus
+date: 2026-12-03T03:37:59+00:00
+git commit: 4bf22ab9ab26056ff9144d53b3e3d3d687ecd5bf 
+uname: Linux raspberrypi 6.18.65+rpt-rpi-v6 #1 Raspbian 1:6.18.65-1+rpt1 (2026-11-27) armv6l GNU/Linux
+compiler: g++ (Raspbian 14.2.0-19+rpi1) 14.2.0
+nproc: 1   pinned cpu: 0
+settings: reps=15 sessions=3 groups='AF AB B' quick=0
+
+--- lscpu
+Architecture:        armv6l
+Byte Order:          Little Endian
+CPU(s):              1
+On-line CPU(s) list: 0
+Vendor ID:           0x41
+Model name:          ARMv6-compatible processor rev 7 (v6l)
+Model:               7
+Thread(s) per core:  1
+Core(s) per socket:  1
+Socket(s):           1
+Stepping:            0x0
+Frequency boost:     disabled
+CPU(s) scaling MHz:  100%
+CPU max MHz:         700.0000
+CPU min MHz:         700.0000
+BogoMIPS:            697.95
+Flags:               half thumb fastmult vfp edsp java tls
+
+--- memory
+               total        used        free      shared  buff/cache   available
+Mem:             426         101         118           0         259         325
+Swap:           1449           7        1442
+
+--- cpufreq governor
+      1 performance
+
+--- thermal (Pi)
+temp=34.2'C throttled=0x0
+
+--- board
+Raspberry Pi Model B Plus Rev 1.2
+
+--- virtualisation
+none
+unknown

@@ -1,0 +1,373 @@
+2026-12-03T03:38:00+00:00  machine recorded in results/hw/bplus/machine.txt
+Model name:          ARMv6-compatible processor rev 7 (v6l)
+2026-12-03T03:38:00+00:00  build and test
+g++ -O3 -std=c++20 -mcpu=native -Iinclude -Ithird_party/RadixSpline/include -Ithird_party/PGM-index/include -Ithird_party/CHT/include -Wall -Wextra -static tests/test_node.cpp -o build/test_node
+In file included from /usr/include/c++/14/bits/stl_algo.h:61,
+                 from /usr/include/c++/14/algorithm:61,
+                 from include/fusion_node.hpp:29,
+                 from tests/test_node.cpp:14:
+In function ‘constexpr void std::__adjust_heap(_RandomAccessIterator, _Distance, _Distance, _Tp, _Compare) [with _RandomAccessIterator = int*; _Distance = int; _Tp = int; _Compare = __gnu_cxx::__ops::_Iter_less_iter]’,
+    inlined from ‘constexpr void std::__make_heap(_RandomAccessIterator, _RandomAccessIterator, _Compare&) [with _RandomAccessIterator = int*; _Compare = __gnu_cxx::__ops::_Iter_less_iter]’ at /usr/include/c++/14/bits/stl_heap.h:356:22,
+    inlined from ‘constexpr void std::__heap_select(_RandomAccessIterator, _RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = int*; _Compare = __gnu_cxx::__ops::_Iter_less_iter]’ at /usr/include/c++/14/bits/stl_algo.h:1593:23,
+    inlined from ‘constexpr void std::__partial_sort(_RandomAccessIterator, _RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = int*; _Compare = __gnu_cxx::__ops::_Iter_less_iter]’ at /usr/include/c++/14/bits/stl_algo.h:1868:25,
+    inlined from ‘constexpr void std::__introsort_loop(_RandomAccessIterator, _RandomAccessIterator, _Size, _Compare) [with _RandomAccessIterator = int*; _Size = int; _Compare = __gnu_cxx::__ops::_Iter_less_iter]’ at /usr/include/c++/14/bits/stl_algo.h:1884:27,
+    inlined from ‘constexpr void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = int*; _Compare = __gnu_cxx::__ops::_Iter_less_iter]’ at /usr/include/c++/14/bits/stl_algo.h:1905:25,
+    inlined from ‘constexpr void std::sort(_RAIter, _RAIter) [with _RAIter = int*]’ at /usr/include/c++/14/bits/stl_algo.h:4772:18,
+    inlined from ‘void ft::FusionNode<K, BranchFree>::build(const ft::u64*, int) [with int K = 8; bool BranchFree = true]’ at include/fusion_node.hpp:101:18,
+    inlined from ‘long long int run(const char*, long long int&) [with Node = ft::FusionNode<8, true>; int MaxN = 8]’ at tests/test_node.cpp:58:23:
+/usr/include/c++/14/bits/stl_heap.h:241:36: warning: array subscript [41, 536870935] is outside array bounds of ‘ft::FusionNode<8, true> [1]’ [-Warray-bounds=]
+  241 |           *(__first + __holeIndex) = _GLIBCXX_MOVE(*(__first
+      |                                    ^
+tests/test_node.cpp: In function ‘long long int run(const char*, long long int&) [with Node = ft::FusionNode<8, true>; int MaxN = 8]’:
+tests/test_node.cpp:57:18: note: at offset 164 into object ‘node’ of size 144
+   57 |             Node node;
+      |                  ^~~~
+In function ‘constexpr void std::__adjust_heap(_RandomAccessIterator, _Distance, _Distance, _Tp, _Compare) [with _RandomAccessIterator = int*; _Distance = int; _Tp = int; _Compare = __gnu_cxx::__ops::_Iter_less_iter]’,
+    inlined from ‘constexpr void std::__make_heap(_RandomAccessIterator, _RandomAccessIterator, _Compare&) [with _RandomAccessIterator = int*; _Compare = __gnu_cxx::__ops::_Iter_less_iter]’ at /usr/include/c++/14/bits/stl_heap.h:356:22,
+    inlined from ‘constexpr void std::__heap_select(_RandomAccessIterator, _RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = int*; _Compare = __gnu_cxx::__ops::_Iter_less_iter]’ at /usr/include/c++/14/bits/stl_algo.h:1593:23,
+    inlined from ‘constexpr void std::__partial_sort(_RandomAccessIterator, _RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = int*; _Compare = __gnu_cxx::__ops::_Iter_less_iter]’ at /usr/include/c++/14/bits/stl_algo.h:1868:25,
+    inlined from ‘constexpr void std::__introsort_loop(_RandomAccessIterator, _RandomAccessIterator, _Size, _Compare) [with _RandomAccessIterator = int*; _Size = int; _Compare = __gnu_cxx::__ops::_Iter_less_iter]’ at /usr/include/c++/14/bits/stl_algo.h:1884:27,
+    inlined from ‘constexpr void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = int*; _Compare = __gnu_cxx::__ops::_Iter_less_iter]’ at /usr/include/c++/14/bits/stl_algo.h:1905:25,
+    inlined from ‘constexpr void std::sort(_RAIter, _RAIter) [with _RAIter = int*]’ at /usr/include/c++/14/bits/stl_algo.h:4772:18,
+    inlined from ‘void ft::FusionNode<K, BranchFree>::build(const ft::u64*, int) [with int K = 8; bool BranchFree = false]’ at include/fusion_node.hpp:101:18,
+    inlined from ‘long long int run(const char*, long long int&) [with Node = ft::FusionNode<8>; int MaxN = 8]’ at tests/test_node.cpp:58:23:
+/usr/include/c++/14/bits/stl_heap.h:241:36: warning: array subscript [41, 536870935] is outside array bounds of ‘ft::FusionNode<8> [1]’ [-Warray-bounds=]
+  241 |           *(__first + __holeIndex) = _GLIBCXX_MOVE(*(__first
+      |                                    ^
+tests/test_node.cpp: In function ‘long long int run(const char*, long long int&) [with Node = ft::FusionNode<8>; int MaxN = 8]’:
+tests/test_node.cpp:57:18: note: at offset 164 into object ‘node’ of size 144
+   57 |             Node node;
+      |                  ^~~~
+g++ -O3 -std=c++20 -mcpu=native -Iinclude -Ithird_party/RadixSpline/include -Ithird_party/PGM-index/include -Ithird_party/CHT/include -Wall -Wextra -static tests/test_structures.cpp -o build/test_structures
+In file included from third_party/PGM-index/include/pgm/pgm_index.hpp:18,
+                 from include/learned_indexes.hpp:34,
+                 from tests/test_structures.cpp:12:
+third_party/PGM-index/include/pgm/piecewise_linear_model.hpp:350: warning: ignoring ‘#pragma omp parallel’ [-Wunknown-pragmas]
+  350 |     #pragma omp parallel for reduction(+:c) num_threads(parallelism)
+third_party/PGM-index/include/pgm/piecewise_linear_model.hpp:32:73: note: ‘#pragma message: Compilation with -fopenmp is optional but recommended’
+   32 | #pragma message ("Compilation with -fopenmp is optional but recommended")
+      |                                                                         ^
+third_party/PGM-index/include/pgm/piecewise_linear_model.hpp: In instantiation of ‘std::pair<long double, long double> pgm::internal::OptimalPiecewiseLinearModel<X, Y>::CanonicalSegment::get_intersection() const [with X = long long unsigned int; Y = unsigned int]’:
+third_party/PGM-index/include/pgm/piecewise_linear_model.hpp:268:26:   required from ‘std::pair<long double, typename std::conditional<is_floating_point_v<Y>, long double, typename std::conditional<(sizeof (Y) < 8), long long int, pgm::internal::Int128>::type>::type> pgm::internal::OptimalPiecewiseLinearModel<X, Y>::CanonicalSegment::get_floating_point_segment(const X&) const [with X = long long unsigned int; Y = unsigned int; typename std::conditional<is_floating_point_v<Y>, long double, typename std::conditional<(sizeof (Y) < 8), long long int, pgm::internal::Int128>::type>::type = long long int; typename std::conditional<(sizeof (Y) < 8), long long int, pgm::internal::Int128>::type = long long int]’
+  268 |         auto[i_x, i_y] = get_intersection();
+      |                          ^~~~~~~~~~~~~~~~
+third_party/PGM-index/include/pgm/pgm_index.hpp:234:69:   required from ‘pgm::PGMIndex<K, Epsilon, EpsilonRecursive, Floating>::Segment::Segment(const typename pgm::internal::OptimalPiecewiseLinearModel<K, unsigned int>::CanonicalSegment&) [with K = long long unsigned int; unsigned int Epsilon = 16; unsigned int EpsilonRecursive = 4; Floating = float; typename pgm::internal::OptimalPiecewiseLinearModel<K, unsigned int>::CanonicalSegment = pgm::internal::OptimalPiecewiseLinearModel<long long unsigned int, unsigned int>::CanonicalSegment]’
+  234 |         auto[cs_slope, cs_intercept] = cs.get_floating_point_segment(key);
+      |                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+/usr/include/c++/14/bits/stl_construct.h:97:14:   required from ‘constexpr decltype (::new(void*(0)) _Tp) std::construct_at(_Tp*, _Args&& ...) [with _Tp = pgm::PGMIndex<long long unsigned int, 16, 4, float>::Segment; _Args = {pgm::internal::OptimalPiecewiseLinearModel<long long unsigned int, unsigned int>::CanonicalSegment&}; decltype (::new(void*(0)) _Tp) = pgm::PGMIndex<long long unsigned int, 16, 4, float>::Segment*]’
+   97 |     { return ::new((void*)__location) _Tp(std::forward<_Args>(__args)...); }
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/14/bits/alloc_traits.h:577:21:   required from ‘static constexpr void std::allocator_traits<std::allocator<_Up> >::construct(allocator_type&, _Up*, _Args&& ...) [with _Up = pgm::PGMIndex<long long unsigned int, 16, 4, float>::Segment; _Args = {pgm::internal::OptimalPiecewiseLinearModel<long long unsigned int, unsigned int>::CanonicalSegment&}; _Tp = pgm::PGMIndex<long long unsigned int, 16, 4, float>::Segment; allocator_type = std::allocator<pgm::PGMIndex<long long unsigned int, 16, 4, float>::Segment>]’
+  577 |           std::construct_at(__p, std::forward<_Args>(__args)...);
+      |           ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/14/bits/vector.tcc:117:30:   [ skipping 2 instantiation contexts, use -ftemplate-backtrace-limit=0 to disable ]
+third_party/PGM-index/include/pgm/piecewise_linear_model.hpp:370:16:   required from ‘size_t pgm::internal::make_segmentation_par(size_t, size_t, Fin, Fout) [with Fin = pgm::PGMIndex<long long unsigned int, 16, 4, float>::build<__gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> > >(__gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >, __gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >, size_t, size_t, std::vector<Segment, std::allocator<Segment> >&, std::vector<unsigned int>&)::<lambda(auto:14)>; Fout = pgm::PGMIndex<long long unsigned int, 16, 4, float>::build<__gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> > >(__gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >, __gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >, size_t, size_t, std::vector<Segment, std::allocator<Segment> >&, std::vector<unsigned int>&)::<lambda(auto:15)>; size_t = unsigned int]’
+  370 |             out(cs);
+      |             ~~~^~~~
+third_party/PGM-index/include/pgm/pgm_index.hpp:103:62:   required from ‘pgm::PGMIndex<long long unsigned int, 16, 4, float>::build<__gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> > >(__gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >, __gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >, size_t, size_t, std::vector<Segment, std::allocator<Segment> >&, std::vector<unsigned int>&)::<lambda(auto:11, auto:12, auto:13, size_t)> [with auto:11 = unsigned int; auto:12 = pgm::PGMIndex<long long unsigned int, 16, 4, float>::build<__gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> > >(__gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >, __gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >, size_t, size_t, std::vector<Segment, std::allocator<Segment> >&, std::vector<unsigned int>&)::<lambda(auto:14)>; auto:13 = pgm::PGMIndex<long long unsigned int, 16, 4, float>::build<__gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> > >(__gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >, __gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >, size_t, size_t, std::vector<Segment, std::allocator<Segment> >&, std::vector<unsigned int>&)::<lambda(auto:15)>; size_t = unsigned int]’
+  103 |             auto n_segments = internal::make_segmentation_par(last_n, epsilon, in_fun, out_fun);
+      |                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+third_party/PGM-index/include/pgm/pgm_index.hpp:117:34:   required from ‘static void pgm::PGMIndex<K, Epsilon, EpsilonRecursive, Floating>::build(RandomIt, RandomIt, size_t, size_t, std::vector<Segment>&, std::vector<unsigned int>&) [with RandomIt = __gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >; K = long long unsigned int; unsigned int Epsilon = 16; unsigned int EpsilonRecursive = 4; Floating = float; size_t = unsigned int]’
+  117 |         auto last_n = build_level(epsilon, in_fun, out_fun, n);
+      |                       ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+third_party/PGM-index/include/pgm/pgm_index.hpp:184:14:   required from ‘pgm::PGMIndex<K, Epsilon, EpsilonRecursive, Floating>::PGMIndex(RandomIt, RandomIt) [with RandomIt = __gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >; K = long long unsigned int; unsigned int Epsilon = 16; unsigned int EpsilonRecursive = 4; Floating = float]’
+  184 |         build(first, last, Epsilon, EpsilonRecursive, segments, levels_offsets);
+      |         ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+include/learned_indexes.hpp:139:26:   required from ‘void ft::PGMWrap<Eps>::build(const std::vector<long long unsigned int>&) [with int Eps = 16]’
+  139 |         pgm_ = m_ ? pgm::PGMIndex<u64, Eps>(a.begin(), a.begin() + m_) : pgm::PGMIndex<u64, Eps>();
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+tests/test_structures.cpp:91:35:   required from here
+   91 |         PGM16 l3;         l3.build(a);   check("pgm16", l3, a, qs, t);
+      |                           ~~~~~~~~^~~
+third_party/PGM-index/include/pgm/piecewise_linear_model.hpp:236:41: note: parameter passing for argument of type ‘std::pair<long double, long double>’ when C++17 is enabled changed to match C++14 in GCC 10.1
+  236 |     std::pair<long double, long double> get_intersection() const {
+      |                                         ^~~~~~~~~~~~~~~~
+third_party/PGM-index/include/pgm/pgm_index.hpp: In static member function ‘static void pgm::PGMIndex<K, Epsilon, EpsilonRecursive, Floating>::build(RandomIt, RandomIt, size_t, size_t, std::vector<Segment>&, std::vector<unsigned int>&) [with RandomIt = __gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >; K = long long unsigned int; unsigned int Epsilon = 16; unsigned int EpsilonRecursive = 4; Floating = float]’:
+third_party/PGM-index/include/pgm/pgm_index.hpp:88:17: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >’ changed in GCC 7.1
+   88 |     static void build(RandomIt first, RandomIt last,
+      |                 ^~~~~
+third_party/PGM-index/include/pgm/pgm_index.hpp:88:17: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >’ changed in GCC 7.1
+third_party/PGM-index/include/pgm/pgm_index.hpp: In static member function ‘static void pgm::PGMIndex<K, Epsilon, EpsilonRecursive, Floating>::build(RandomIt, RandomIt, size_t, size_t, std::vector<Segment>&, std::vector<unsigned int>&) [with RandomIt = __gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >; K = long long unsigned int; unsigned int Epsilon = 128; unsigned int EpsilonRecursive = 4; Floating = float]’:
+third_party/PGM-index/include/pgm/pgm_index.hpp:88:17: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >’ changed in GCC 7.1
+third_party/PGM-index/include/pgm/pgm_index.hpp:88:17: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >’ changed in GCC 7.1
+In constructor ‘pgm::PGMIndex<K, Epsilon, EpsilonRecursive, Floating>::PGMIndex(RandomIt, RandomIt) [with RandomIt = __gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >; K = long long unsigned int; unsigned int Epsilon = 16; unsigned int EpsilonRecursive = 4; Floating = float]’,
+    inlined from ‘void ft::PGMWrap<Eps>::build(const std::vector<long long unsigned int>&) [with int Eps = 16]’ at include/learned_indexes.hpp:139:19,
+    inlined from ‘int main()’ at tests/test_structures.cpp:91:35:
+third_party/PGM-index/include/pgm/pgm_index.hpp:184:14: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >’ changed in GCC 7.1
+  184 |         build(first, last, Epsilon, EpsilonRecursive, segments, levels_offsets);
+      |         ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In constructor ‘pgm::PGMIndex<K, Epsilon, EpsilonRecursive, Floating>::PGMIndex(RandomIt, RandomIt) [with RandomIt = __gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >; K = long long unsigned int; unsigned int Epsilon = 128; unsigned int EpsilonRecursive = 4; Floating = float]’,
+    inlined from ‘void ft::PGMWrap<Eps>::build(const std::vector<long long unsigned int>&) [with int Eps = 128]’ at include/learned_indexes.hpp:139:19,
+    inlined from ‘int main()’ at tests/test_structures.cpp:92:35:
+third_party/PGM-index/include/pgm/pgm_index.hpp:184:14: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >’ changed in GCC 7.1
+  184 |         build(first, last, Epsilon, EpsilonRecursive, segments, levels_offsets);
+      |         ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./build/test_node
+  FusionNode<8>        checks=1880312 failures=0
+  FusionNode<8,bf>     checks=1880312 failures=0
+  FusionNodeCompact    checks=1880312 failures=0
+  FusionNodeWide       checks=2842352 failures=0
+checks=8483288 failures=0
+./build/test_structures
+checks=27600000 failures=0
+g++ -O3 -std=c++20 -mcpu=native -Iinclude -Ithird_party/RadixSpline/include -Ithird_party/PGM-index/include -Ithird_party/CHT/include -Wall -Wextra -static -Idata/rmi/gen bench/bench_pred.cpp bench/rmi_none.cpp  -o build/bench_pred
+In file included from third_party/PGM-index/include/pgm/pgm_index.hpp:18,
+                 from include/learned_indexes.hpp:34,
+                 from bench/bench_pred.cpp:47:
+third_party/PGM-index/include/pgm/piecewise_linear_model.hpp:350: warning: ignoring ‘#pragma omp parallel’ [-Wunknown-pragmas]
+  350 |     #pragma omp parallel for reduction(+:c) num_threads(parallelism)
+third_party/PGM-index/include/pgm/piecewise_linear_model.hpp:32:73: note: ‘#pragma message: Compilation with -fopenmp is optional but recommended’
+   32 | #pragma message ("Compilation with -fopenmp is optional but recommended")
+      |                                                                         ^
+third_party/PGM-index/include/pgm/piecewise_linear_model.hpp: In instantiation of ‘std::pair<long double, long double> pgm::internal::OptimalPiecewiseLinearModel<X, Y>::CanonicalSegment::get_intersection() const [with X = long long unsigned int; Y = unsigned int]’:
+third_party/PGM-index/include/pgm/piecewise_linear_model.hpp:268:26:   required from ‘std::pair<long double, typename std::conditional<is_floating_point_v<Y>, long double, typename std::conditional<(sizeof (Y) < 8), long long int, pgm::internal::Int128>::type>::type> pgm::internal::OptimalPiecewiseLinearModel<X, Y>::CanonicalSegment::get_floating_point_segment(const X&) const [with X = long long unsigned int; Y = unsigned int; typename std::conditional<is_floating_point_v<Y>, long double, typename std::conditional<(sizeof (Y) < 8), long long int, pgm::internal::Int128>::type>::type = long long int; typename std::conditional<(sizeof (Y) < 8), long long int, pgm::internal::Int128>::type = long long int]’
+  268 |         auto[i_x, i_y] = get_intersection();
+      |                          ^~~~~~~~~~~~~~~~
+third_party/PGM-index/include/pgm/pgm_index.hpp:234:69:   required from ‘pgm::PGMIndex<K, Epsilon, EpsilonRecursive, Floating>::Segment::Segment(const typename pgm::internal::OptimalPiecewiseLinearModel<K, unsigned int>::CanonicalSegment&) [with K = long long unsigned int; unsigned int Epsilon = 16; unsigned int EpsilonRecursive = 4; Floating = float; typename pgm::internal::OptimalPiecewiseLinearModel<K, unsigned int>::CanonicalSegment = pgm::internal::OptimalPiecewiseLinearModel<long long unsigned int, unsigned int>::CanonicalSegment]’
+  234 |         auto[cs_slope, cs_intercept] = cs.get_floating_point_segment(key);
+      |                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+/usr/include/c++/14/bits/stl_construct.h:97:14:   required from ‘constexpr decltype (::new(void*(0)) _Tp) std::construct_at(_Tp*, _Args&& ...) [with _Tp = pgm::PGMIndex<long long unsigned int, 16, 4, float>::Segment; _Args = {pgm::internal::OptimalPiecewiseLinearModel<long long unsigned int, unsigned int>::CanonicalSegment&}; decltype (::new(void*(0)) _Tp) = pgm::PGMIndex<long long unsigned int, 16, 4, float>::Segment*]’
+   97 |     { return ::new((void*)__location) _Tp(std::forward<_Args>(__args)...); }
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/14/bits/alloc_traits.h:577:21:   required from ‘static constexpr void std::allocator_traits<std::allocator<_Up> >::construct(allocator_type&, _Up*, _Args&& ...) [with _Up = pgm::PGMIndex<long long unsigned int, 16, 4, float>::Segment; _Args = {pgm::internal::OptimalPiecewiseLinearModel<long long unsigned int, unsigned int>::CanonicalSegment&}; _Tp = pgm::PGMIndex<long long unsigned int, 16, 4, float>::Segment; allocator_type = std::allocator<pgm::PGMIndex<long long unsigned int, 16, 4, float>::Segment>]’
+  577 |           std::construct_at(__p, std::forward<_Args>(__args)...);
+      |           ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/14/bits/vector.tcc:117:30:   required from ‘constexpr std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::emplace_back(_Args&& ...) [with _Args = {pgm::internal::OptimalPiecewiseLinearModel<long long unsigned int, unsigned int>::CanonicalSegment&}; _Tp = pgm::PGMIndex<long long unsigned int, 16, 4, float>::Segment; _Alloc = std::allocator<pgm::PGMIndex<long long unsigned int, 16, 4, float>::Segment>; reference = pgm::PGMIndex<long long unsigned int, 16, 4, float>::Segment&]’
+  117 |             _Alloc_traits::construct(this->_M_impl, this->_M_impl._M_finish,
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  118 |                                      std::forward<_Args>(__args)...);
+      |                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+third_party/PGM-index/include/pgm/pgm_index.hpp:116:48:   [ skipping 2 instantiation contexts, use -ftemplate-backtrace-limit=0 to disable ]
+third_party/PGM-index/include/pgm/pgm_index.hpp:103:62:   required from ‘pgm::PGMIndex<long long unsigned int, 16, 4, float>::build<__gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> > >(__gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >, __gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >, size_t, size_t, std::vector<Segment, std::allocator<Segment> >&, std::vector<unsigned int>&)::<lambda(auto:11, auto:12, auto:13, size_t)> [with auto:11 = unsigned int; auto:12 = pgm::PGMIndex<long long unsigned int, 16, 4, float>::build<__gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> > >(__gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >, __gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >, size_t, size_t, std::vector<Segment, std::allocator<Segment> >&, std::vector<unsigned int>&)::<lambda(auto:14)>; auto:13 = pgm::PGMIndex<long long unsigned int, 16, 4, float>::build<__gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> > >(__gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >, __gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >, size_t, size_t, std::vector<Segment, std::allocator<Segment> >&, std::vector<unsigned int>&)::<lambda(auto:15)>; size_t = unsigned int]’
+  103 |             auto n_segments = internal::make_segmentation_par(last_n, epsilon, in_fun, out_fun);
+      |                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+third_party/PGM-index/include/pgm/pgm_index.hpp:117:34:   required from ‘static void pgm::PGMIndex<K, Epsilon, EpsilonRecursive, Floating>::build(RandomIt, RandomIt, size_t, size_t, std::vector<Segment>&, std::vector<unsigned int>&) [with RandomIt = __gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >; K = long long unsigned int; unsigned int Epsilon = 16; unsigned int EpsilonRecursive = 4; Floating = float; size_t = unsigned int]’
+  117 |         auto last_n = build_level(epsilon, in_fun, out_fun, n);
+      |                       ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+third_party/PGM-index/include/pgm/pgm_index.hpp:184:14:   required from ‘pgm::PGMIndex<K, Epsilon, EpsilonRecursive, Floating>::PGMIndex(RandomIt, RandomIt) [with RandomIt = __gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >; K = long long unsigned int; unsigned int Epsilon = 16; unsigned int EpsilonRecursive = 4; Floating = float]’
+  184 |         build(first, last, Epsilon, EpsilonRecursive, segments, levels_offsets);
+      |         ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+include/learned_indexes.hpp:139:26:   required from ‘void ft::PGMWrap<Eps>::build(const std::vector<long long unsigned int>&) [with int Eps = 16]’
+  139 |         pgm_ = m_ ? pgm::PGMIndex<u64, Eps>(a.begin(), a.begin() + m_) : pgm::PGMIndex<u64, Eps>();
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+bench/bench_pred.cpp:198:84:   required from ‘Entry make_entry(const char*) [with S = ft::PGMWrap<16>]’
+  198 |         [p](const std::vector<u64>& keys) { *p = std::make_unique<S>(); (*p)->build(keys); },
+      |                                                                         ~~~~~~~~~~~^~~~~~
+bench/bench_pred.cpp:250:26:   required from here
+  250 |         make_entry<PGM16>("pgm16"),
+      |         ~~~~~~~~~~~~~~~~~^~~~~~~~~
+third_party/PGM-index/include/pgm/piecewise_linear_model.hpp:236:41: note: parameter passing for argument of type ‘std::pair<long double, long double>’ when C++17 is enabled changed to match C++14 in GCC 10.1
+  236 |     std::pair<long double, long double> get_intersection() const {
+      |                                         ^~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/14/algorithm:61,
+                 from include/fusion_node.hpp:29,
+                 from include/structures.hpp:14,
+                 from bench/bench_pred.cpp:42:
+/usr/include/c++/14/bits/stl_algo.h: In function ‘constexpr _ForwardIterator std::__unique(_ForwardIterator, _ForwardIterator, _BinaryPredicate) [with _ForwardIterator = __gnu_cxx::__normal_iterator<long long unsigned int*, vector<long long unsigned int> >; _BinaryPredicate = __gnu_cxx::__ops::_Iter_equal_to_iter]’:
+/usr/include/c++/14/bits/stl_algo.h:857:5: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<long long unsigned int*, std::vector<long long unsigned int> >’ changed in GCC 7.1
+  857 |     __unique(_ForwardIterator __first, _ForwardIterator __last,
+      |     ^~~~~~~~
+/usr/include/c++/14/bits/stl_algo.h:857:5: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<long long unsigned int*, std::vector<long long unsigned int> >’ changed in GCC 7.1
+/usr/include/c++/14/bits/stl_algo.h: In function ‘constexpr void std::__introsort_loop(_RandomAccessIterator, _RandomAccessIterator, _Size, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<long long unsigned int*, vector<long long unsigned int> >; _Size = int; _Compare = __gnu_cxx::__ops::_Iter_less_iter]’:
+/usr/include/c++/14/bits/stl_algo.h:1876:5: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<long long unsigned int*, std::vector<long long unsigned int> >’ changed in GCC 7.1
+ 1876 |     __introsort_loop(_RandomAccessIterator __first,
+      |     ^~~~~~~~~~~~~~~~
+/usr/include/c++/14/bits/stl_algo.h:1876:5: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<long long unsigned int*, std::vector<long long unsigned int> >’ changed in GCC 7.1
+/usr/include/c++/14/bits/stl_algo.h:1890:32: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<long long unsigned int*, std::vector<long long unsigned int> >’ changed in GCC 7.1
+ 1890 |           std::__introsort_loop(__cut, __last, __depth_limit, __comp);
+      |           ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/14/bits/stl_algo.h: In function ‘constexpr void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<long long unsigned int*, vector<long long unsigned int> >; _Compare = __gnu_cxx::__ops::_Iter_less_iter]’:
+/usr/include/c++/14/bits/stl_algo.h:1900:5: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<long long unsigned int*, std::vector<long long unsigned int> >’ changed in GCC 7.1
+ 1900 |     __sort(_RandomAccessIterator __first, _RandomAccessIterator __last,
+      |     ^~~~~~
+/usr/include/c++/14/bits/stl_algo.h:1900:5: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<long long unsigned int*, std::vector<long long unsigned int> >’ changed in GCC 7.1
+/usr/include/c++/14/bits/stl_algo.h:1905:32: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<long long unsigned int*, std::vector<long long unsigned int> >’ changed in GCC 7.1
+ 1905 |           std::__introsort_loop(__first, __last,
+      |           ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+ 1906 |                                 std::__lg(__last - __first) * 2,
+      |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1907 |                                 __comp);
+      |                                 ~~~~~~~
+In file included from /usr/include/c++/14/vector:72,
+                 from include/sketch_fast.hpp:26,
+                 from include/fusion_node.hpp:28:
+/usr/include/c++/14/bits/vector.tcc: In member function ‘constexpr std::vector<_Tp, _Alloc>::iterator std::vector<_Tp, _Alloc>::_M_erase(iterator, iterator) [with _Tp = long long unsigned int; _Alloc = std::allocator<long long unsigned int>]’:
+/usr/include/c++/14/bits/vector.tcc:195:5: note: parameter passing for argument of type ‘std::vector<long long unsigned int>::iterator’ changed in GCC 7.1
+  195 |     vector<_Tp, _Alloc>::
+      |     ^~~~~~~~~~~~~~~~~~~
+/usr/include/c++/14/bits/vector.tcc:195:5: note: parameter passing for argument of type ‘std::vector<long long unsigned int>::iterator’ changed in GCC 7.1
+In function ‘constexpr void std::sort(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<long long unsigned int*, vector<long long unsigned int> >]’,
+    inlined from ‘std::vector<long long unsigned int> load_sosd(const char*)’ at bench/bench_pred.cpp:127:14,
+    inlined from ‘int main(int, char**)’ at bench/bench_pred.cpp:221:28:
+/usr/include/c++/14/bits/stl_algo.h:4772:18: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<long long unsigned int*, std::vector<long long unsigned int> >’ changed in GCC 7.1
+ 4772 |       std::__sort(__first, __last, __gnu_cxx::__ops::__iter_less_iter());
+      |       ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In function ‘constexpr _FIter std::unique(_FIter, _FIter) [with _FIter = __gnu_cxx::__normal_iterator<long long unsigned int*, vector<long long unsigned int> >]’,
+    inlined from ‘std::vector<long long unsigned int> load_sosd(const char*)’ at bench/bench_pred.cpp:128:24,
+    inlined from ‘int main(int, char**)’ at bench/bench_pred.cpp:221:28:
+/usr/include/c++/14/bits/stl_algo.h:900:27: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<long long unsigned int*, std::vector<long long unsigned int> >’ changed in GCC 7.1
+  900 |       return std::__unique(__first, __last,
+      |              ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+  901 |                            __gnu_cxx::__ops::__iter_equal_to_iter());
+      |                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/14/vector:66:
+In member function ‘constexpr std::vector<_Tp, _Alloc>::iterator std::vector<_Tp, _Alloc>::erase(const_iterator, const_iterator) [with _Tp = long long unsigned int; _Alloc = std::allocator<long long unsigned int>]’,
+    inlined from ‘std::vector<long long unsigned int> load_sosd(const char*)’ at bench/bench_pred.cpp:128:12,
+    inlined from ‘int main(int, char**)’ at bench/bench_pred.cpp:221:28:
+/usr/include/c++/14/bits/stl_vector.h:1568:24: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<long long unsigned int*, std::vector<long long unsigned int> >’ changed in GCC 7.1
+ 1568 |         return _M_erase(__beg + (__first - __cbeg), __beg + (__last - __cbeg));
+      |                ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In function ‘constexpr void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<long long unsigned int*, vector<long long unsigned int> >; _Compare = __gnu_cxx::__ops::_Iter_less_iter]’,
+    inlined from ‘constexpr void std::sort(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<long long unsigned int*, vector<long long unsigned int> >]’ at /usr/include/c++/14/bits/stl_algo.h:4772:18,
+    inlined from ‘std::vector<long long unsigned int> make_sorted_keys(std::size_t, std::mt19937_64&, const ft::u64*, const ft::u64*)’ at bench/bench_pred.cpp:109:18,
+    inlined from ‘int main(int, char**)’ at bench/bench_pred.cpp:322:113:
+/usr/include/c++/14/bits/stl_algo.h:1905:32: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<long long unsigned int*, std::vector<long long unsigned int> >’ changed in GCC 7.1
+ 1905 |           std::__introsort_loop(__first, __last,
+      |           ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+ 1906 |                                 std::__lg(__last - __first) * 2,
+      |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1907 |                                 __comp);
+      |                                 ~~~~~~~
+In function ‘constexpr void std::__introsort_loop(_RandomAccessIterator, _RandomAccessIterator, _Size, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<long long unsigned int*, vector<long long unsigned int> >; _Size = int; _Compare = __gnu_cxx::__ops::_Iter_less_iter]’,
+    inlined from ‘constexpr void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<long long unsigned int*, vector<long long unsigned int> >; _Compare = __gnu_cxx::__ops::_Iter_less_iter]’ at /usr/include/c++/14/bits/stl_algo.h:1905:25,
+    inlined from ‘constexpr void std::sort(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<long long unsigned int*, vector<long long unsigned int> >]’ at /usr/include/c++/14/bits/stl_algo.h:4772:18,
+    inlined from ‘std::vector<long long unsigned int> sample_keys(const std::vector<long long unsigned int>&, std::size_t, std::mt19937_64&)’ at bench/bench_pred.cpp:138:18,
+    inlined from ‘int main(int, char**)’ at bench/bench_pred.cpp:322:113:
+/usr/include/c++/14/bits/stl_algo.h:1890:32: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<long long unsigned int*, std::vector<long long unsigned int> >’ changed in GCC 7.1
+ 1890 |           std::__introsort_loop(__cut, __last, __depth_limit, __comp);
+      |           ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+third_party/PGM-index/include/pgm/pgm_index.hpp: In static member function ‘static void pgm::PGMIndex<K, Epsilon, EpsilonRecursive, Floating>::build(RandomIt, RandomIt, size_t, size_t, std::vector<Segment>&, std::vector<unsigned int>&) [with RandomIt = __gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >; K = long long unsigned int; unsigned int Epsilon = 16; unsigned int EpsilonRecursive = 4; Floating = float]’:
+third_party/PGM-index/include/pgm/pgm_index.hpp:88:17: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >’ changed in GCC 7.1
+   88 |     static void build(RandomIt first, RandomIt last,
+      |                 ^~~~~
+third_party/PGM-index/include/pgm/pgm_index.hpp:88:17: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >’ changed in GCC 7.1
+In constructor ‘pgm::PGMIndex<K, Epsilon, EpsilonRecursive, Floating>::PGMIndex(RandomIt, RandomIt) [with RandomIt = __gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >; K = long long unsigned int; unsigned int Epsilon = 16; unsigned int EpsilonRecursive = 4; Floating = float]’,
+    inlined from ‘void ft::PGMWrap<Eps>::build(const std::vector<long long unsigned int>&) [with int Eps = 16]’ at include/learned_indexes.hpp:139:19,
+    inlined from ‘make_entry<ft::PGMWrap<16> >(const char*)::<lambda(const std::vector<long long unsigned int>&)>’ at bench/bench_pred.cpp:198:84,
+    inlined from ‘constexpr _Res std::__invoke_impl(__invoke_other, _Fn&&, _Args&& ...) [with _Res = void; _Fn = make_entry<ft::PGMWrap<16> >(const char*)::<lambda(const vector<long long unsigned int>&)>&; _Args = {const vector<long long unsigned int, allocator<long long unsigned int> >&}]’ at /usr/include/c++/14/bits/invoke.h:61:36,
+    inlined from ‘constexpr std::enable_if_t<((bool)is_invocable_r_v<_Res, _Callable, _Args ...>), _Res> std::__invoke_r(_Callable&&, _Args&& ...) [with _Res = void; _Callable = make_entry<ft::PGMWrap<16> >(const char*)::<lambda(const vector<long long unsigned int>&)>&; _Args = {const vector<long long unsigned int, allocator<long long unsigned int> >&}]’ at /usr/include/c++/14/bits/invoke.h:111:28,
+    inlined from ‘static _Res std::_Function_handler<_Res(_ArgTypes ...), _Functor>::_M_invoke(const std::_Any_data&, _ArgTypes&& ...) [with _Res = void; _Functor = make_entry<ft::PGMWrap<16> >(const char*)::<lambda(const std::vector<long long unsigned int>&)>; _ArgTypes = {const std::vector<long long unsigned int, std::allocator<long long unsigned int> >&}]’ at /usr/include/c++/14/bits/std_function.h:290:30:
+third_party/PGM-index/include/pgm/pgm_index.hpp:184:14: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >’ changed in GCC 7.1
+  184 |         build(first, last, Epsilon, EpsilonRecursive, segments, levels_offsets);
+      |         ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+third_party/PGM-index/include/pgm/pgm_index.hpp: In static member function ‘static void pgm::PGMIndex<K, Epsilon, EpsilonRecursive, Floating>::build(RandomIt, RandomIt, size_t, size_t, std::vector<Segment>&, std::vector<unsigned int>&) [with RandomIt = __gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >; K = long long unsigned int; unsigned int Epsilon = 32; unsigned int EpsilonRecursive = 4; Floating = float]’:
+third_party/PGM-index/include/pgm/pgm_index.hpp:88:17: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >’ changed in GCC 7.1
+   88 |     static void build(RandomIt first, RandomIt last,
+      |                 ^~~~~
+third_party/PGM-index/include/pgm/pgm_index.hpp:88:17: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >’ changed in GCC 7.1
+In constructor ‘pgm::PGMIndex<K, Epsilon, EpsilonRecursive, Floating>::PGMIndex(RandomIt, RandomIt) [with RandomIt = __gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >; K = long long unsigned int; unsigned int Epsilon = 32; unsigned int EpsilonRecursive = 4; Floating = float]’,
+    inlined from ‘void ft::PGMWrap<Eps>::build(const std::vector<long long unsigned int>&) [with int Eps = 32]’ at include/learned_indexes.hpp:139:19,
+    inlined from ‘make_entry<ft::PGMWrap<32> >(const char*)::<lambda(const std::vector<long long unsigned int>&)>’ at bench/bench_pred.cpp:198:84,
+    inlined from ‘constexpr _Res std::__invoke_impl(__invoke_other, _Fn&&, _Args&& ...) [with _Res = void; _Fn = make_entry<ft::PGMWrap<32> >(const char*)::<lambda(const vector<long long unsigned int>&)>&; _Args = {const vector<long long unsigned int, allocator<long long unsigned int> >&}]’ at /usr/include/c++/14/bits/invoke.h:61:36,
+    inlined from ‘constexpr std::enable_if_t<((bool)is_invocable_r_v<_Res, _Callable, _Args ...>), _Res> std::__invoke_r(_Callable&&, _Args&& ...) [with _Res = void; _Callable = make_entry<ft::PGMWrap<32> >(const char*)::<lambda(const vector<long long unsigned int>&)>&; _Args = {const vector<long long unsigned int, allocator<long long unsigned int> >&}]’ at /usr/include/c++/14/bits/invoke.h:111:28,
+    inlined from ‘static _Res std::_Function_handler<_Res(_ArgTypes ...), _Functor>::_M_invoke(const std::_Any_data&, _ArgTypes&& ...) [with _Res = void; _Functor = make_entry<ft::PGMWrap<32> >(const char*)::<lambda(const std::vector<long long unsigned int>&)>; _ArgTypes = {const std::vector<long long unsigned int, std::allocator<long long unsigned int> >&}]’ at /usr/include/c++/14/bits/std_function.h:290:30:
+third_party/PGM-index/include/pgm/pgm_index.hpp:184:14: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >’ changed in GCC 7.1
+  184 |         build(first, last, Epsilon, EpsilonRecursive, segments, levels_offsets);
+      |         ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+third_party/PGM-index/include/pgm/pgm_index.hpp: In static member function ‘static void pgm::PGMIndex<K, Epsilon, EpsilonRecursive, Floating>::build(RandomIt, RandomIt, size_t, size_t, std::vector<Segment>&, std::vector<unsigned int>&) [with RandomIt = __gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >; K = long long unsigned int; unsigned int Epsilon = 64; unsigned int EpsilonRecursive = 4; Floating = float]’:
+third_party/PGM-index/include/pgm/pgm_index.hpp:88:17: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >’ changed in GCC 7.1
+   88 |     static void build(RandomIt first, RandomIt last,
+      |                 ^~~~~
+third_party/PGM-index/include/pgm/pgm_index.hpp:88:17: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >’ changed in GCC 7.1
+In constructor ‘pgm::PGMIndex<K, Epsilon, EpsilonRecursive, Floating>::PGMIndex(RandomIt, RandomIt) [with RandomIt = __gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >; K = long long unsigned int; unsigned int Epsilon = 64; unsigned int EpsilonRecursive = 4; Floating = float]’,
+    inlined from ‘void ft::PGMWrap<Eps>::build(const std::vector<long long unsigned int>&) [with int Eps = 64]’ at include/learned_indexes.hpp:139:19,
+    inlined from ‘make_entry<ft::PGMWrap<64> >(const char*)::<lambda(const std::vector<long long unsigned int>&)>’ at bench/bench_pred.cpp:198:84,
+    inlined from ‘constexpr _Res std::__invoke_impl(__invoke_other, _Fn&&, _Args&& ...) [with _Res = void; _Fn = make_entry<ft::PGMWrap<64> >(const char*)::<lambda(const vector<long long unsigned int>&)>&; _Args = {const vector<long long unsigned int, allocator<long long unsigned int> >&}]’ at /usr/include/c++/14/bits/invoke.h:61:36,
+    inlined from ‘constexpr std::enable_if_t<((bool)is_invocable_r_v<_Res, _Callable, _Args ...>), _Res> std::__invoke_r(_Callable&&, _Args&& ...) [with _Res = void; _Callable = make_entry<ft::PGMWrap<64> >(const char*)::<lambda(const vector<long long unsigned int>&)>&; _Args = {const vector<long long unsigned int, allocator<long long unsigned int> >&}]’ at /usr/include/c++/14/bits/invoke.h:111:28,
+    inlined from ‘static _Res std::_Function_handler<_Res(_ArgTypes ...), _Functor>::_M_invoke(const std::_Any_data&, _ArgTypes&& ...) [with _Res = void; _Functor = make_entry<ft::PGMWrap<64> >(const char*)::<lambda(const std::vector<long long unsigned int>&)>; _ArgTypes = {const std::vector<long long unsigned int, std::allocator<long long unsigned int> >&}]’ at /usr/include/c++/14/bits/std_function.h:290:30:
+third_party/PGM-index/include/pgm/pgm_index.hpp:184:14: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >’ changed in GCC 7.1
+  184 |         build(first, last, Epsilon, EpsilonRecursive, segments, levels_offsets);
+      |         ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+third_party/PGM-index/include/pgm/pgm_index.hpp: In static member function ‘static void pgm::PGMIndex<K, Epsilon, EpsilonRecursive, Floating>::build(RandomIt, RandomIt, size_t, size_t, std::vector<Segment>&, std::vector<unsigned int>&) [with RandomIt = __gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >; K = long long unsigned int; unsigned int Epsilon = 128; unsigned int EpsilonRecursive = 4; Floating = float]’:
+third_party/PGM-index/include/pgm/pgm_index.hpp:88:17: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >’ changed in GCC 7.1
+   88 |     static void build(RandomIt first, RandomIt last,
+      |                 ^~~~~
+third_party/PGM-index/include/pgm/pgm_index.hpp:88:17: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >’ changed in GCC 7.1
+In constructor ‘pgm::PGMIndex<K, Epsilon, EpsilonRecursive, Floating>::PGMIndex(RandomIt, RandomIt) [with RandomIt = __gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >; K = long long unsigned int; unsigned int Epsilon = 128; unsigned int EpsilonRecursive = 4; Floating = float]’,
+    inlined from ‘void ft::PGMWrap<Eps>::build(const std::vector<long long unsigned int>&) [with int Eps = 128]’ at include/learned_indexes.hpp:139:19,
+    inlined from ‘make_entry<ft::PGMWrap<128> >(const char*)::<lambda(const std::vector<long long unsigned int>&)>’ at bench/bench_pred.cpp:198:84,
+    inlined from ‘constexpr _Res std::__invoke_impl(__invoke_other, _Fn&&, _Args&& ...) [with _Res = void; _Fn = make_entry<ft::PGMWrap<128> >(const char*)::<lambda(const vector<long long unsigned int>&)>&; _Args = {const vector<long long unsigned int, allocator<long long unsigned int> >&}]’ at /usr/include/c++/14/bits/invoke.h:61:36,
+    inlined from ‘constexpr std::enable_if_t<((bool)is_invocable_r_v<_Res, _Callable, _Args ...>), _Res> std::__invoke_r(_Callable&&, _Args&& ...) [with _Res = void; _Callable = make_entry<ft::PGMWrap<128> >(const char*)::<lambda(const vector<long long unsigned int>&)>&; _Args = {const vector<long long unsigned int, allocator<long long unsigned int> >&}]’ at /usr/include/c++/14/bits/invoke.h:111:28,
+    inlined from ‘static _Res std::_Function_handler<_Res(_ArgTypes ...), _Functor>::_M_invoke(const std::_Any_data&, _ArgTypes&& ...) [with _Res = void; _Functor = make_entry<ft::PGMWrap<128> >(const char*)::<lambda(const std::vector<long long unsigned int>&)>; _ArgTypes = {const std::vector<long long unsigned int, std::allocator<long long unsigned int> >&}]’ at /usr/include/c++/14/bits/std_function.h:290:30:
+third_party/PGM-index/include/pgm/pgm_index.hpp:184:14: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<const long long unsigned int*, std::vector<long long unsigned int> >’ changed in GCC 7.1
+  184 |         build(first, last, Epsilon, EpsilonRecursive, segments, levels_offsets);
+      |         ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from third_party/PGM-index/include/pgm/pgm_index.hpp:18,
+                 from include/learned_indexes.hpp:34,
+                 from include/rmi_index.hpp:28,
+                 from bench/rmi_none.cpp:3:
+third_party/PGM-index/include/pgm/piecewise_linear_model.hpp:350: warning: ignoring ‘#pragma omp parallel’ [-Wunknown-pragmas]
+  350 |     #pragma omp parallel for reduction(+:c) num_threads(parallelism)
+third_party/PGM-index/include/pgm/piecewise_linear_model.hpp:32:73: note: ‘#pragma message: Compilation with -fopenmp is optional but recommended’
+   32 | #pragma message ("Compilation with -fopenmp is optional but recommended")
+      |                                                                         ^
+2026-12-03T04:09:11+00:00  tests passed
+2026-12-03T04:09:11+00:00  MemAvailable=301 MB, budget=225 MB; max sizes: AF 2^19, AB 2^19, B 2^21
+2026-12-03T04:09:12+00:00  10 configurations x 3 sessions
+2026-12-03T04:09:12+00:00  session 1 start  temp=35.8'C throttled=0x0
+2026-12-03T04:09:12+00:00    run results/hw/bplus/AF_uniform_tput_s1.csv  (2^19, seed 20260909)
+mode=tput order=shuffled cpu=0 pinned=1 sketch=loop simd=simde reps=15 max_log=19 structures=6 seed=20260909 keys=uniform compiler=gcc 14.2.0
+2026-12-03T04:16:12+00:00    run results/hw/bplus/AF_uniform_lat_s1.csv  (2^19, seed 20260909)
+mode=lat order=shuffled cpu=0 pinned=1 sketch=loop simd=simde reps=15 max_log=19 structures=6 seed=20260909 keys=uniform compiler=gcc 14.2.0
+2026-12-03T04:23:18+00:00    run results/hw/bplus/AB_uniform_tput_s1.csv  (2^19, seed 20260909)
+mode=tput order=shuffled cpu=0 pinned=1 sketch=loop simd=simde reps=15 max_log=19 structures=6 seed=20260909 keys=uniform compiler=gcc 14.2.0
+2026-12-03T04:27:01+00:00    run results/hw/bplus/AB_uniform_lat_s1.csv  (2^19, seed 20260909)
+mode=lat order=shuffled cpu=0 pinned=1 sketch=loop simd=simde reps=15 max_log=19 structures=6 seed=20260909 keys=uniform compiler=gcc 14.2.0
+2026-12-03T04:30:46+00:00    run results/hw/bplus/B_uniform_tput_s1.csv  (2^21, seed 20260909)
+mode=tput order=shuffled cpu=0 pinned=1 sketch=loop simd=simde reps=15 max_log=21 structures=8 seed=20260909 keys=uniform compiler=gcc 14.2.0
+2026-12-03T04:36:34+00:00    run results/hw/bplus/B_uniform_lat_s1.csv  (2^21, seed 20260909)
+mode=lat order=shuffled cpu=0 pinned=1 sketch=loop simd=simde reps=15 max_log=21 structures=8 seed=20260909 keys=uniform compiler=gcc 14.2.0
+2026-12-03T04:42:22+00:00    run results/hw/bplus/B_clustered_tput_s1.csv  (2^21, seed 20260909)
+mode=tput order=shuffled cpu=0 pinned=1 sketch=loop simd=simde reps=15 max_log=21 structures=8 seed=20260909 keys=clustered compiler=gcc 14.2.0
+2026-12-03T04:48:22+00:00    run results/hw/bplus/B_clustered_lat_s1.csv  (2^21, seed 20260909)
+mode=lat order=shuffled cpu=0 pinned=1 sketch=loop simd=simde reps=15 max_log=21 structures=8 seed=20260909 keys=clustered compiler=gcc 14.2.0
+2026-12-03T04:54:22+00:00    run results/hw/bplus/B_nested_tput_s1.csv  (2^21, seed 20260910)
+mode=tput order=shuffled cpu=0 pinned=1 sketch=loop simd=simde reps=15 max_log=21 structures=8 seed=20260910 keys=nested compiler=gcc 14.2.0
+2026-12-03T05:00:48+00:00    run results/hw/bplus/B_nested_lat_s1.csv  (2^21, seed 20260910)
+mode=lat order=shuffled cpu=0 pinned=1 sketch=loop simd=simde reps=15 max_log=21 structures=8 seed=20260910 keys=nested compiler=gcc 14.2.0
+2026-12-03T05:07:13+00:00  session 1 done  temp=33.1'C throttled=0x0
+2026-12-03T05:08:13+00:00  session 2 start  temp=30.9'C throttled=0x0
+2026-12-03T05:08:13+00:00    run results/hw/bplus/AF_uniform_lat_s2.csv  (2^19, seed 20260910)
+mode=lat order=shuffled cpu=0 pinned=1 sketch=loop simd=simde reps=15 max_log=19 structures=6 seed=20260910 keys=uniform compiler=gcc 14.2.0
+2026-12-03T05:15:18+00:00    run results/hw/bplus/AB_uniform_tput_s2.csv  (2^19, seed 20260910)
+mode=tput order=shuffled cpu=0 pinned=1 sketch=loop simd=simde reps=15 max_log=19 structures=6 seed=20260910 keys=uniform compiler=gcc 14.2.0
+2026-12-03T05:19:01+00:00    run results/hw/bplus/AB_uniform_lat_s2.csv  (2^19, seed 20260910)
+mode=lat order=shuffled cpu=0 pinned=1 sketch=loop simd=simde reps=15 max_log=19 structures=6 seed=20260910 keys=uniform compiler=gcc 14.2.0
+2026-12-03T05:22:46+00:00    run results/hw/bplus/B_uniform_tput_s2.csv  (2^21, seed 20260910)
+mode=tput order=shuffled cpu=0 pinned=1 sketch=loop simd=simde reps=15 max_log=21 structures=8 seed=20260910 keys=uniform compiler=gcc 14.2.0
+2026-12-03T05:28:34+00:00    run results/hw/bplus/B_uniform_lat_s2.csv  (2^21, seed 20260910)
+mode=lat order=shuffled cpu=0 pinned=1 sketch=loop simd=simde reps=15 max_log=21 structures=8 seed=20260910 keys=uniform compiler=gcc 14.2.0
+2026-12-03T05:34:22+00:00    run results/hw/bplus/B_clustered_tput_s2.csv  (2^21, seed 20260910)
+mode=tput order=shuffled cpu=0 pinned=1 sketch=loop simd=simde reps=15 max_log=21 structures=8 seed=20260910 keys=clustered compiler=gcc 14.2.0
+2026-12-03T05:40:21+00:00    run results/hw/bplus/B_clustered_lat_s2.csv  (2^21, seed 20260910)
+mode=lat order=shuffled cpu=0 pinned=1 sketch=loop simd=simde reps=15 max_log=21 structures=8 seed=20260910 keys=clustered compiler=gcc 14.2.0
+2026-12-03T05:46:21+00:00    run results/hw/bplus/B_nested_tput_s2.csv  (2^21, seed 20260911)
+mode=tput order=shuffled cpu=0 pinned=1 sketch=loop simd=simde reps=15 max_log=21 structures=8 seed=20260911 keys=nested compiler=gcc 14.2.0
+2026-12-03T05:52:43+00:00    run results/hw/bplus/B_nested_lat_s2.csv  (2^21, seed 20260911)
+mode=lat order=shuffled cpu=0 pinned=1 sketch=loop simd=simde reps=15 max_log=21 structures=8 seed=20260911 keys=nested compiler=gcc 14.2.0
+2026-12-03T05:59:05+00:00    run results/hw/bplus/AF_uniform_tput_s2.csv  (2^19, seed 20260910)
+mode=tput order=shuffled cpu=0 pinned=1 sketch=loop simd=simde reps=15 max_log=19 structures=6 seed=20260910 keys=uniform compiler=gcc 14.2.0
+2026-12-03T06:06:09+00:00  session 2 done  temp=32.6'C throttled=0x0
+2026-12-03T06:07:09+00:00  session 3 start  temp=30.4'C throttled=0x0
+2026-12-03T06:07:09+00:00    run results/hw/bplus/AB_uniform_tput_s3.csv  (2^19, seed 20260911)
+mode=tput order=shuffled cpu=0 pinned=1 sketch=loop simd=simde reps=15 max_log=19 structures=6 seed=20260911 keys=uniform compiler=gcc 14.2.0
+2026-12-03T06:10:52+00:00    run results/hw/bplus/AB_uniform_lat_s3.csv  (2^19, seed 20260911)
+mode=lat order=shuffled cpu=0 pinned=1 sketch=loop simd=simde reps=15 max_log=19 structures=6 seed=20260911 keys=uniform compiler=gcc 14.2.0
+2026-12-03T06:14:37+00:00    run results/hw/bplus/B_uniform_tput_s3.csv  (2^21, seed 20260911)
+mode=tput order=shuffled cpu=0 pinned=1 sketch=loop simd=simde reps=15 max_log=21 structures=8 seed=20260911 keys=uniform compiler=gcc 14.2.0
+2026-12-03T06:20:24+00:00    run results/hw/bplus/B_uniform_lat_s3.csv  (2^21, seed 20260911)
+mode=lat order=shuffled cpu=0 pinned=1 sketch=loop simd=simde reps=15 max_log=21 structures=8 seed=20260911 keys=uniform compiler=gcc 14.2.0
+2026-12-03T06:26:12+00:00    run results/hw/bplus/B_clustered_tput_s3.csv  (2^21, seed 20260911)
+mode=tput order=shuffled cpu=0 pinned=1 sketch=loop simd=simde reps=15 max_log=21 structures=8 seed=20260911 keys=clustered compiler=gcc 14.2.0
+2026-12-03T06:32:11+00:00    run results/hw/bplus/B_clustered_lat_s3.csv  (2^21, seed 20260911)
+mode=lat order=shuffled cpu=0 pinned=1 sketch=loop simd=simde reps=15 max_log=21 structures=8 seed=20260911 keys=clustered compiler=gcc 14.2.0
+2026-12-03T06:38:57+00:00    run results/hw/bplus/B_nested_tput_s3.csv  (2^21, seed 20260912)
+mode=tput order=shuffled cpu=0 pinned=1 sketch=loop simd=simde reps=15 max_log=21 structures=8 seed=20260912 keys=nested compiler=gcc 14.2.0
+2026-12-03T06:45:24+00:00    run results/hw/bplus/B_nested_lat_s3.csv  (2^21, seed 20260912)
+mode=lat order=shuffled cpu=0 pinned=1 sketch=loop simd=simde reps=15 max_log=21 structures=8 seed=20260912 keys=nested compiler=gcc 14.2.0
+2026-12-03T06:51:58+00:00    run results/hw/bplus/AF_uniform_tput_s3.csv  (2^19, seed 20260911)
+mode=tput order=shuffled cpu=0 pinned=1 sketch=loop simd=simde reps=15 max_log=19 structures=6 seed=20260911 keys=uniform compiler=gcc 14.2.0
+2026-12-03T06:59:00+00:00    run results/hw/bplus/AF_uniform_lat_s3.csv  (2^19, seed 20260911)
+mode=lat order=shuffled cpu=0 pinned=1 sketch=loop simd=simde reps=15 max_log=19 structures=6 seed=20260911 keys=uniform compiler=gcc 14.2.0
+2026-12-03T07:06:03+00:00  session 3 done  temp=32.6'C throttled=0x0
+2026-12-03T07:06:04+00:00  campaign done: results in results/hw/bplus

@@ -1,0 +1,6 @@
+  FusionNode<8>        checks=1880312 failures=0
+  FusionNode<8,bf>     checks=1880312 failures=0
+  FusionNodeCompact    checks=1880312 failures=0
+  FusionNodeWide       checks=2842352 failures=0
+checks=8483288 failures=0
+checks=27600000 failures=0
