@@ -1,0 +1,148 @@
+2026-12-14T00:04:57+00:00  machine recorded in results/hw/intel-desktop/machine.txt
+Model name:                              Intel(R) Core(TM) i5-4670K CPU @ 3.40GHz
+2026-12-14T00:04:57+00:00  build and test
+g++ -O3 -std=c++20 -march=native -mbmi2 -DFT_USE_PEXT -Iinclude -Ithird_party/RadixSpline/include -Ithird_party/PGM-index/include -Ithird_party/CHT/include -Wall -Wextra -static tests/test_node.cpp -o build/test_node
+In file included from /usr/include/c++/13/bits/stl_algo.h:61,
+                 from /usr/include/c++/13/algorithm:61,
+                 from include/fusion_node.hpp:29,
+                 from tests/test_node.cpp:14:
+In function ‘constexpr void std::__adjust_heap(_RandomAccessIterator, _Distance, _Distance, _Tp, _Compare) [with _RandomAccessIterator = int*; _Distance = long int; _Tp = int; _Compare = __gnu_cxx::__ops::_Iter_less_iter]’,
+    inlined from ‘constexpr void std::__make_heap(_RandomAccessIterator, _RandomAccessIterator, _Compare&) [with _RandomAccessIterator = int*; _Compare = __gnu_cxx::__ops::_Iter_less_iter]’ at /usr/include/c++/13/bits/stl_heap.h:356:22,
+    inlined from ‘constexpr void std::__heap_select(_RandomAccessIterator, _RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = int*; _Compare = __gnu_cxx::__ops::_Iter_less_iter]’ at /usr/include/c++/13/bits/stl_algo.h:1635:23,
+    inlined from ‘constexpr void std::__partial_sort(_RandomAccessIterator, _RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = int*; _Compare = __gnu_cxx::__ops::_Iter_less_iter]’ at /usr/include/c++/13/bits/stl_algo.h:1910:25,
+    inlined from ‘constexpr void std::__introsort_loop(_RandomAccessIterator, _RandomAccessIterator, _Size, _Compare) [with _RandomAccessIterator = int*; _Size = long int; _Compare = __gnu_cxx::__ops::_Iter_less_iter]’ at /usr/include/c++/13/bits/stl_algo.h:1926:27,
+    inlined from ‘constexpr void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = int*; _Compare = __gnu_cxx::__ops::_Iter_less_iter]’ at /usr/include/c++/13/bits/stl_algo.h:1947:25,
+    inlined from ‘constexpr void std::sort(_RAIter, _RAIter) [with _RAIter = int*]’ at /usr/include/c++/13/bits/stl_algo.h:4861:18,
+    inlined from ‘void ft::FusionNode<K, BranchFree>::build(const ft::u64*, int) [with int K = 8; bool BranchFree = true]’ at include/fusion_node.hpp:101:18,
+    inlined from ‘long long int run(const char*, long long int&) [with Node = ft::FusionNode<8, true>; int MaxN = 8]’ at tests/test_node.cpp:58:23:
+/usr/include/c++/13/bits/stl_heap.h:241:36: warning: array subscript [41, 2305843009213693975] is outside array bounds of ‘ft::FusionNode<8, true> [1]’ [-Warray-bounds=]
+  241 |           *(__first + __holeIndex) = _GLIBCXX_MOVE(*(__first
+      |                                    ^
+tests/test_node.cpp: In function ‘long long int run(const char*, long long int&) [with Node = ft::FusionNode<8, true>; int MaxN = 8]’:
+tests/test_node.cpp:57:18: note: at offset 164 into object ‘node’ of size 144
+   57 |             Node node;
+      |                  ^~~~
+In function ‘constexpr void std::__adjust_heap(_RandomAccessIterator, _Distance, _Distance, _Tp, _Compare) [with _RandomAccessIterator = int*; _Distance = long int; _Tp = int; _Compare = __gnu_cxx::__ops::_Iter_less_iter]’,
+    inlined from ‘constexpr void std::__make_heap(_RandomAccessIterator, _RandomAccessIterator, _Compare&) [with _RandomAccessIterator = int*; _Compare = __gnu_cxx::__ops::_Iter_less_iter]’ at /usr/include/c++/13/bits/stl_heap.h:356:22,
+    inlined from ‘constexpr void std::__heap_select(_RandomAccessIterator, _RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = int*; _Compare = __gnu_cxx::__ops::_Iter_less_iter]’ at /usr/include/c++/13/bits/stl_algo.h:1635:23,
+    inlined from ‘constexpr void std::__partial_sort(_RandomAccessIterator, _RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = int*; _Compare = __gnu_cxx::__ops::_Iter_less_iter]’ at /usr/include/c++/13/bits/stl_algo.h:1910:25,
+    inlined from ‘constexpr void std::__introsort_loop(_RandomAccessIterator, _RandomAccessIterator, _Size, _Compare) [with _RandomAccessIterator = int*; _Size = long int; _Compare = __gnu_cxx::__ops::_Iter_less_iter]’ at /usr/include/c++/13/bits/stl_algo.h:1926:27,
+    inlined from ‘constexpr void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = int*; _Compare = __gnu_cxx::__ops::_Iter_less_iter]’ at /usr/include/c++/13/bits/stl_algo.h:1947:25,
+    inlined from ‘constexpr void std::sort(_RAIter, _RAIter) [with _RAIter = int*]’ at /usr/include/c++/13/bits/stl_algo.h:4861:18,
+    inlined from ‘void ft::FusionNode<K, BranchFree>::build(const ft::u64*, int) [with int K = 8; bool BranchFree = false]’ at include/fusion_node.hpp:101:18,
+    inlined from ‘long long int run(const char*, long long int&) [with Node = ft::FusionNode<8>; int MaxN = 8]’ at tests/test_node.cpp:58:23:
+/usr/include/c++/13/bits/stl_heap.h:241:36: warning: array subscript [41, 2305843009213693975] is outside array bounds of ‘ft::FusionNode<8> [1]’ [-Warray-bounds=]
+  241 |           *(__first + __holeIndex) = _GLIBCXX_MOVE(*(__first
+      |                                    ^
+tests/test_node.cpp: In function ‘long long int run(const char*, long long int&) [with Node = ft::FusionNode<8>; int MaxN = 8]’:
+tests/test_node.cpp:57:18: note: at offset 164 into object ‘node’ of size 144
+   57 |             Node node;
+      |                  ^~~~
+g++ -O3 -std=c++20 -march=native -mbmi2 -DFT_USE_PEXT -Iinclude -Ithird_party/RadixSpline/include -Ithird_party/PGM-index/include -Ithird_party/CHT/include -Wall -Wextra -static tests/test_structures.cpp -o build/test_structures
+In file included from third_party/PGM-index/include/pgm/pgm_index.hpp:18,
+                 from include/learned_indexes.hpp:34,
+                 from tests/test_structures.cpp:12:
+third_party/PGM-index/include/pgm/piecewise_linear_model.hpp:350: warning: ignoring ‘#pragma omp parallel’ [-Wunknown-pragmas]
+  350 |     #pragma omp parallel for reduction(+:c) num_threads(parallelism)
+      | 
+third_party/PGM-index/include/pgm/piecewise_linear_model.hpp:32:73: note: ‘#pragma message: Compilation with -fopenmp is optional but recommended’
+   32 | #pragma message ("Compilation with -fopenmp is optional but recommended")
+      |                                                                         ^
+./build/test_node
+  FusionNode<8>        checks=1880312 failures=0
+  FusionNode<8,bf>     checks=1880312 failures=0
+  FusionNodeCompact    checks=1880312 failures=0
+  FusionNodeWide       checks=2842352 failures=0
+checks=8483288 failures=0
+./build/test_structures
+checks=27600000 failures=0
+g++ -O3 -std=c++20 -march=native -mbmi2 -DFT_USE_PEXT -Iinclude -Ithird_party/RadixSpline/include -Ithird_party/PGM-index/include -Ithird_party/CHT/include -Wall -Wextra -static -Idata/rmi/gen bench/bench_pred.cpp bench/rmi_none.cpp  -o build/bench_pred
+In file included from third_party/PGM-index/include/pgm/pgm_index.hpp:18,
+                 from include/learned_indexes.hpp:34,
+                 from bench/bench_pred.cpp:47:
+third_party/PGM-index/include/pgm/piecewise_linear_model.hpp:350: warning: ignoring ‘#pragma omp parallel’ [-Wunknown-pragmas]
+  350 |     #pragma omp parallel for reduction(+:c) num_threads(parallelism)
+      | 
+third_party/PGM-index/include/pgm/piecewise_linear_model.hpp:32:73: note: ‘#pragma message: Compilation with -fopenmp is optional but recommended’
+   32 | #pragma message ("Compilation with -fopenmp is optional but recommended")
+      |                                                                         ^
+In file included from third_party/PGM-index/include/pgm/pgm_index.hpp:18,
+                 from include/learned_indexes.hpp:34,
+                 from include/rmi_index.hpp:28,
+                 from bench/rmi_none.cpp:3:
+third_party/PGM-index/include/pgm/piecewise_linear_model.hpp:350: warning: ignoring ‘#pragma omp parallel’ [-Wunknown-pragmas]
+  350 |     #pragma omp parallel for reduction(+:c) num_threads(parallelism)
+      | 
+third_party/PGM-index/include/pgm/piecewise_linear_model.hpp:32:73: note: ‘#pragma message: Compilation with -fopenmp is optional but recommended’
+   32 | #pragma message ("Compilation with -fopenmp is optional but recommended")
+      |                                                                         ^
+2026-12-14T00:05:27+00:00  tests passed
+2026-12-14T00:05:27+00:00  MemAvailable=6500 MB, budget=4875 MB; max sizes: AF 2^23, AB 2^23, B 2^25
+2026-12-14T00:05:27+00:00  10 configurations x 3 sessions
+2026-12-14T00:05:27+00:00  session 1 start  
+2026-12-14T00:05:27+00:00    run results/hw/intel-desktop/AF_uniform_tput_s1.csv  (2^23, seed 20260909)
+mode=tput order=shuffled cpu=1 pinned=1 sketch=pext simd=avx2 reps=15 max_log=23 structures=6 seed=20260909 keys=uniform compiler=gcc 13.3.0
+2026-12-14T00:05:52+00:00    run results/hw/intel-desktop/AF_uniform_lat_s1.csv  (2^23, seed 20260909)
+mode=lat order=shuffled cpu=1 pinned=1 sketch=pext simd=avx2 reps=15 max_log=23 structures=6 seed=20260909 keys=uniform compiler=gcc 13.3.0
+2026-12-14T00:06:17+00:00    run results/hw/intel-desktop/AB_uniform_tput_s1.csv  (2^23, seed 20260909)
+mode=tput order=shuffled cpu=1 pinned=1 sketch=pext simd=avx2 reps=15 max_log=23 structures=6 seed=20260909 keys=uniform compiler=gcc 13.3.0
+2026-12-14T00:06:35+00:00    run results/hw/intel-desktop/AB_uniform_lat_s1.csv  (2^23, seed 20260909)
+mode=lat order=shuffled cpu=1 pinned=1 sketch=pext simd=avx2 reps=15 max_log=23 structures=6 seed=20260909 keys=uniform compiler=gcc 13.3.0
+2026-12-14T00:06:53+00:00    run results/hw/intel-desktop/B_uniform_tput_s1.csv  (2^25, seed 20260909)
+mode=tput order=shuffled cpu=1 pinned=1 sketch=pext simd=avx2 reps=15 max_log=25 structures=8 seed=20260909 keys=uniform compiler=gcc 13.3.0
+2026-12-14T00:07:19+00:00    run results/hw/intel-desktop/B_uniform_lat_s1.csv  (2^25, seed 20260909)
+mode=lat order=shuffled cpu=1 pinned=1 sketch=pext simd=avx2 reps=15 max_log=25 structures=8 seed=20260909 keys=uniform compiler=gcc 13.3.0
+2026-12-14T00:07:49+00:00    run results/hw/intel-desktop/B_clustered_tput_s1.csv  (2^25, seed 20260909)
+mode=tput order=shuffled cpu=1 pinned=1 sketch=pext simd=avx2 reps=15 max_log=25 structures=8 seed=20260909 keys=clustered compiler=gcc 13.3.0
+2026-12-14T00:08:18+00:00    run results/hw/intel-desktop/B_clustered_lat_s1.csv  (2^25, seed 20260909)
+mode=lat order=shuffled cpu=1 pinned=1 sketch=pext simd=avx2 reps=15 max_log=25 structures=8 seed=20260909 keys=clustered compiler=gcc 13.3.0
+2026-12-14T00:08:51+00:00    run results/hw/intel-desktop/B_nested_tput_s1.csv  (2^25, seed 20260910)
+mode=tput order=shuffled cpu=1 pinned=1 sketch=pext simd=avx2 reps=15 max_log=25 structures=8 seed=20260910 keys=nested compiler=gcc 13.3.0
+2026-12-14T00:09:29+00:00    run results/hw/intel-desktop/B_nested_lat_s1.csv  (2^25, seed 20260910)
+mode=lat order=shuffled cpu=1 pinned=1 sketch=pext simd=avx2 reps=15 max_log=25 structures=8 seed=20260910 keys=nested compiler=gcc 13.3.0
+2026-12-14T00:10:10+00:00  session 1 done  
+2026-12-14T00:11:10+00:00  session 2 start  
+2026-12-14T00:11:10+00:00    run results/hw/intel-desktop/AF_uniform_lat_s2.csv  (2^23, seed 20260910)
+mode=lat order=shuffled cpu=1 pinned=1 sketch=pext simd=avx2 reps=15 max_log=23 structures=6 seed=20260910 keys=uniform compiler=gcc 13.3.0
+2026-12-14T00:11:36+00:00    run results/hw/intel-desktop/AB_uniform_tput_s2.csv  (2^23, seed 20260910)
+mode=tput order=shuffled cpu=1 pinned=1 sketch=pext simd=avx2 reps=15 max_log=23 structures=6 seed=20260910 keys=uniform compiler=gcc 13.3.0
+2026-12-14T00:11:53+00:00    run results/hw/intel-desktop/AB_uniform_lat_s2.csv  (2^23, seed 20260910)
+mode=lat order=shuffled cpu=1 pinned=1 sketch=pext simd=avx2 reps=15 max_log=23 structures=6 seed=20260910 keys=uniform compiler=gcc 13.3.0
+2026-12-14T00:12:12+00:00    run results/hw/intel-desktop/B_uniform_tput_s2.csv  (2^25, seed 20260910)
+mode=tput order=shuffled cpu=1 pinned=1 sketch=pext simd=avx2 reps=15 max_log=25 structures=8 seed=20260910 keys=uniform compiler=gcc 13.3.0
+2026-12-14T00:12:38+00:00    run results/hw/intel-desktop/B_uniform_lat_s2.csv  (2^25, seed 20260910)
+mode=lat order=shuffled cpu=1 pinned=1 sketch=pext simd=avx2 reps=15 max_log=25 structures=8 seed=20260910 keys=uniform compiler=gcc 13.3.0
+2026-12-14T00:13:08+00:00    run results/hw/intel-desktop/B_clustered_tput_s2.csv  (2^25, seed 20260910)
+mode=tput order=shuffled cpu=1 pinned=1 sketch=pext simd=avx2 reps=15 max_log=25 structures=8 seed=20260910 keys=clustered compiler=gcc 13.3.0
+2026-12-14T00:13:36+00:00    run results/hw/intel-desktop/B_clustered_lat_s2.csv  (2^25, seed 20260910)
+mode=lat order=shuffled cpu=1 pinned=1 sketch=pext simd=avx2 reps=15 max_log=25 structures=8 seed=20260910 keys=clustered compiler=gcc 13.3.0
+2026-12-14T00:14:09+00:00    run results/hw/intel-desktop/B_nested_tput_s2.csv  (2^25, seed 20260911)
+mode=tput order=shuffled cpu=1 pinned=1 sketch=pext simd=avx2 reps=15 max_log=25 structures=8 seed=20260911 keys=nested compiler=gcc 13.3.0
+2026-12-14T00:14:47+00:00    run results/hw/intel-desktop/B_nested_lat_s2.csv  (2^25, seed 20260911)
+mode=lat order=shuffled cpu=1 pinned=1 sketch=pext simd=avx2 reps=15 max_log=25 structures=8 seed=20260911 keys=nested compiler=gcc 13.3.0
+2026-12-14T00:15:29+00:00    run results/hw/intel-desktop/AF_uniform_tput_s2.csv  (2^23, seed 20260910)
+mode=tput order=shuffled cpu=1 pinned=1 sketch=pext simd=avx2 reps=15 max_log=23 structures=6 seed=20260910 keys=uniform compiler=gcc 13.3.0
+2026-12-14T00:15:54+00:00  session 2 done  
+2026-12-14T00:16:54+00:00  session 3 start  
+2026-12-14T00:16:54+00:00    run results/hw/intel-desktop/AB_uniform_tput_s3.csv  (2^23, seed 20260911)
+mode=tput order=shuffled cpu=1 pinned=1 sketch=pext simd=avx2 reps=15 max_log=23 structures=6 seed=20260911 keys=uniform compiler=gcc 13.3.0
+2026-12-14T00:17:11+00:00    run results/hw/intel-desktop/AB_uniform_lat_s3.csv  (2^23, seed 20260911)
+mode=lat order=shuffled cpu=1 pinned=1 sketch=pext simd=avx2 reps=15 max_log=23 structures=6 seed=20260911 keys=uniform compiler=gcc 13.3.0
+2026-12-14T00:17:30+00:00    run results/hw/intel-desktop/B_uniform_tput_s3.csv  (2^25, seed 20260911)
+mode=tput order=shuffled cpu=1 pinned=1 sketch=pext simd=avx2 reps=15 max_log=25 structures=8 seed=20260911 keys=uniform compiler=gcc 13.3.0
+2026-12-14T00:17:56+00:00    run results/hw/intel-desktop/B_uniform_lat_s3.csv  (2^25, seed 20260911)
+mode=lat order=shuffled cpu=1 pinned=1 sketch=pext simd=avx2 reps=15 max_log=25 structures=8 seed=20260911 keys=uniform compiler=gcc 13.3.0
+2026-12-14T00:18:26+00:00    run results/hw/intel-desktop/B_clustered_tput_s3.csv  (2^25, seed 20260911)
+mode=tput order=shuffled cpu=1 pinned=1 sketch=pext simd=avx2 reps=15 max_log=25 structures=8 seed=20260911 keys=clustered compiler=gcc 13.3.0
+2026-12-14T00:18:57+00:00    run results/hw/intel-desktop/B_clustered_lat_s3.csv  (2^25, seed 20260911)
+mode=lat order=shuffled cpu=1 pinned=1 sketch=pext simd=avx2 reps=15 max_log=25 structures=8 seed=20260911 keys=clustered compiler=gcc 13.3.0
+2026-12-14T00:19:33+00:00    run results/hw/intel-desktop/B_nested_tput_s3.csv  (2^25, seed 20260912)
+mode=tput order=shuffled cpu=1 pinned=1 sketch=pext simd=avx2 reps=15 max_log=25 structures=8 seed=20260912 keys=nested compiler=gcc 13.3.0
+2026-12-14T00:20:08+00:00    run results/hw/intel-desktop/B_nested_lat_s3.csv  (2^25, seed 20260912)
+mode=lat order=shuffled cpu=1 pinned=1 sketch=pext simd=avx2 reps=15 max_log=25 structures=8 seed=20260912 keys=nested compiler=gcc 13.3.0
+2026-12-14T00:20:47+00:00    run results/hw/intel-desktop/AF_uniform_tput_s3.csv  (2^23, seed 20260911)
+mode=tput order=shuffled cpu=1 pinned=1 sketch=pext simd=avx2 reps=15 max_log=23 structures=6 seed=20260911 keys=uniform compiler=gcc 13.3.0
+2026-12-14T00:21:11+00:00    run results/hw/intel-desktop/AF_uniform_lat_s3.csv  (2^23, seed 20260911)
+mode=lat order=shuffled cpu=1 pinned=1 sketch=pext simd=avx2 reps=15 max_log=23 structures=6 seed=20260911 keys=uniform compiler=gcc 13.3.0
+2026-12-14T00:21:37+00:00  session 3 done  
+2026-12-14T00:21:37+00:00  campaign done: results in results/hw/intel-desktop
